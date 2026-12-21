@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "AI Sync Workspace",
+  "short_name": "AI Sync",
+  "version": "1.1.0",
+  "description": "Sincroniza en vivo tus chats de Claude, Gemini, ChatGPT, DeepSeek y más con tu propio Supabase.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.deepseek.com/*",
+    "https://*.supabase.co/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "core/namespace.js",
+        "core/cleaners.js",
+        "core/registry.js",
+        "core/sender.js",
+        "core/activity.js",
+        "core/observer.js",
+        "core/diagnostics.js",
+        "adapters/claude.js",
+        "adapters/gemini.js",
+        "adapters/chatgpt.js",
+        "adapters/deepseek.js",
+        "adapters/custom.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "AI Sync Workspace",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

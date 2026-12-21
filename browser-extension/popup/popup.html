@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Sync Workspace</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><img src="logo.svg" alt="" class="logo" /><div><b>AI Sync</b><small class="muted">Tus chats de IA, en equipo</small></div></div>
+    <label class="master" for="syncActive" title="Encender o pausar la sincronización">
+      <span id="syncHint" class="hint-top">Apagado</span>
+      <span class="switch"><input type="checkbox" id="syncActive" /><span class="slider"></span></span>
+    </label>
+  </header>
+
+  <nav class="nav" role="tablist">
+    <button class="nav-btn" data-tab="inicio" role="tab">🏠 Inicio</button>
+    <button class="nav-btn" data-tab="guia" role="tab">🧭 Guía paso a paso</button>
+    <button class="nav-btn" data-tab="ajustes" role="tab">⚙️ Ajustes</button>
+  </nav>
+
+  <!-- ───────── INICIO ───────── -->
+  <main id="p-inicio" class="panel">
+    <section id="setupBanner" class="banner" hidden>
+      <div><b>👋 Falta conectar tu Supabase</b><small>Es una sola vez y toma unos 5 minutos. Te llevo de la mano.</small></div>
+      <button id="startGuide" class="btn">Empezar guía</button>
+    </section>
+
+    <section class="card">
+      <h2>¿Está todo listo?</h2>
+      <div id="checklist" class="checklist"></div>
+    </section>
+
+    <section class="card">
+      <h2>Tus IAs abiertas</h2>
+      <small class="muted">Abre Claude, Gemini, ChatGPT o DeepSeek y aparecerán aquí. Punto verde = sincronizando.</small>
+      <ul id="tabs" class="tabs"></ul>
+      <div id="aiLinks" class="chips"></div>
+    </section>
+
+    <section class="card two">
+      <div>
+        <label class="label" for="project">Proyecto</label>
+        <small class="muted">Dónde se guardan los chats.</small>
+        <div class="row gap">
+          <select id="project"><option value="">— Configura Supabase —</option></select>
+          <button id="refreshProjects" class="icon-btn" title="Recargar proyectos">↻</button>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="member">Perfil</label>
+        <small class="muted">Quién eres (nombre y color).</small>
+        <select id="member"><option value="">— Elige quién eres —</option></select>
+        <div id="profileForm" class="row gap profile" hidden>
+          <input id="profileColor" type="color" value="#7c8cff" title="Color" />
+          <input id="profileName" type="text" maxlength="40" placeholder="Tu nombre" spellcheck="false" data-draft />
+          <button id="saveProfile" class="btn btn-small">Guardar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Último mensaje enviado</h2>
+      <div id="lastSync" class="last-sync muted">Todavía nada.</div>
+      <div class="row gap">
+        <button id="syncAll" class="btn btn-ghost">Enviar este chat completo</button>
+        <button id="diagBtn" class="btn btn-ghost">🩺 Diagnóstico</button>
+      </div>
+      <small class="muted">¿Algo no se sincroniza? Pulsa Diagnóstico y copia el informe.</small>
+    </section>
+
+    <section id="diagCard" class="card" hidden>
+      <div class="row"><h2>Diagnóstico</h2><button id="diagClose" class="link">cerrar</button></div>
+      <div id="diagSummary"></div>
+      <pre id="diagReport" class="report"></pre>
+      <button id="diagCopy" class="btn btn-ghost">Copiar informe</button>
+    </section>
+  </main>
+
+  <!-- ───────── GUÍA ───────── -->
+  <main id="p-guia" class="panel" hidden>
+    <div id="guideDots" class="dots"></div>
+    <section id="guideBody"></section>
+  </main>
+
+  <!-- ───────── AJUSTES ───────── -->
+  <main id="p-ajustes" class="panel" hidden>
+    <section class="card">
+      <h2>Conexión con Supabase</h2>
+      <small class="muted">¿No tienes estos datos? Abre la <a href="#" id="goGuide">guía paso a paso</a>.</small>
+      <label class="label" for="supabaseUrl">SUPABASE_URL</label>
+      <input id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co" spellcheck="false" />
+      <label class="label" for="supabaseKey">SUPABASE_ANON_KEY (clave pública)</label>
+      <input id="supabaseKey" type="password" placeholder="sb_publishable_… o eyJ…" spellcheck="false" />
+      <button id="saveSettings" class="btn">Guardar y probar</button>
+    </section>
+
+    <section class="card">
+      <h2>Apariencia</h2>
+      <div class="seg" id="themeSeg">
+        <button data-theme-set="auto">Automático</button>
+        <button data-theme-set="light">☀️ Claro</button>
+        <button data-theme-set="dark">🌙 Oscuro</button>
+      </div>
+      <button id="openTab" class="btn btn-ghost">Abrir en pestaña completa (más grande)</button>
+    </section>
+
+    <section class="card">
+      <h2>Sitios personalizados (avanzado)</h2>
+      <small class="muted">Para IAs sin adaptador (p. ej. Antigravity). Hay que dar los selectores CSS.</small>
+      <ul id="sites" class="sites"></ul>
+      <input id="siteHost" type="text" placeholder="dominio, p. ej. antigravity.google" spellcheck="false" data-draft />
+      <input id="siteUser" type="text" placeholder="selector CSS de tus mensajes" spellcheck="false" data-draft />
+      <input id="siteAi" type="text" placeholder="selector CSS de las respuestas" spellcheck="false" data-draft />
+      <input id="siteDone" type="text" placeholder="(opcional) atributo de 'terminado', p. ej. data-done=true" spellcheck="false" data-draft />
+      <button id="addSite" class="btn btn-ghost">Añadir sitio</button>
+    </section>
+  </main>
+
+  <footer id="status" class="status" role="status"></footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
