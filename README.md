@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jeffitotou/cowork-piberio/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/jeffitotou/cowork-piberio"></a>
+  <a href="https://github.com/jeffitotou/Piberio-Cowork/releases/latest"><img alt="Última versión" src="https://img.shields.io/github/v/release/jeffitotou/Piberio-Cowork"></a>
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-green"></a>
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11-blue">
 </p>

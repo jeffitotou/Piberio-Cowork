@@ -45,7 +45,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ4QUJDODRFMjJDNzkwMDIKUldRQ2tNY2lUc2lyU09ISzZaZE83aWV6UEdmMnBFVFptMmJMTTNsekNFaWlqWXdNREtpbFJaTnMK",
       "endpoints": [
-        "https://github.com/jeffitotou/cowork-piberio/releases/latest/download/latest.json"
+        "https://github.com/jeffitotou/Piberio-Cowork/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"
