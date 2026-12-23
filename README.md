@@ -15,6 +15,14 @@
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%2F11-blue">
 </p>
 
+<p align="center">
+  <a href="https://github.com/jeffitotou/Piberio-Cowork/releases/download/v1.0.1/AI-Sync-Extension-1.1.0.zip"><b>⬇️ Descargar la extensión (zip)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jeffitotou/Piberio-Cowork/releases/latest"><b>⬇️ Descargar la app de Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="#3-instala-la-extensión-chrome-o-edge"><b>¿Cómo se instala?</b></a>
+</p>
+
 ## Capturas
 
 > Las capturas reales se añaden en `docs/images/` (ver [docs/images/README.md](docs/images/README.md)).
@@ -43,7 +51,29 @@ Tres piezas: `supabase/` (base de datos), `browser-extension/` (captura los chat
 4. Elige tu nombre y color.
 
 ### 3. Instala la extensión (Chrome o Edge)
-1. Descarga/clona este repositorio y abre `chrome://extensions` (o `edge://extensions`).
+> **¿Por qué no está en la Chrome Web Store?** Porque la tienda cobra una cuota de desarrollador y este proyecto es gratuito y de código abierto. Por eso se instala a mano con un zip. Son 2 minutos y solo se hace una vez.
+
+#### Paso a paso (Chrome o Edge en Windows)
+1. **Descarga el zip:** [AI-Sync-Extension-1.1.0.zip](https://github.com/jeffitotou/Piberio-Cowork/releases/download/v1.0.1/AI-Sync-Extension-1.1.0.zip).
+2. **Descomprímelo** en una carpeta que no vayas a borrar (por ejemplo `Documentos\AI-Sync-Extension`): clic derecho sobre el zip > *Extraer todo*. Si la quitas o la mueves, la extensión deja de funcionar.
+3. Escribe `chrome://extensions` en la barra de direcciones (en Edge: `edge://extensions`) y pulsa Enter.
+4. Activa el interruptor **Modo de desarrollador** (arriba a la derecha en Chrome; abajo a la izquierda en Edge).
+5. Pulsa **Cargar descomprimida** y elige la carpeta donde extrajiste el zip: la que contiene el archivo `manifest.json` (no una carpeta de dentro).
+6. **Fija el icono:** botón de puzle de la barra > chincheta junto a *AI Sync Workspace*.
+7. **Configura:** abre el icono > *Ajustes* y pega **la URL y la clave pública de tu propio Supabase**:
+   - URL: termina en `.supabase.co`.
+   - Clave pública: empieza por `sb_publishable_` o `eyJ`.
+   - ⚠️ **Nunca** uses la clave *secret* (`sb_secret_…`); la extensión la rechaza.
+   - Cada equipo usa su propio Supabase (ver el paso 1 de arriba). No hay claves compartidas en este repositorio.
+8. Elige tu perfil y proyecto, activa **Sync Active** y recarga la pestaña de claude.ai, gemini.google.com, chatgpt.com o chat.deepseek.com.
+
+**Aviso de Chrome:** al abrir el navegador puede salir "Desactiva las extensiones en modo de desarrollador". Es normal con este método: ciérralo (no la desactives).
+
+#### Cómo actualizar
+Cuando salga una versión nueva: descarga el zip nuevo, extráelo **encima de la misma carpeta** (reemplazando archivos) y en `chrome://extensions` pulsa el botón de recargar (⟳) de *AI Sync Workspace*. Tus ajustes se conservan.
+
+#### Para desarrolladores (desde el código)
+1. Clona este repositorio y abre `chrome://extensions` (o `edge://extensions`).
 2. Activa **Modo de desarrollador** > **Cargar descomprimida** > elige la carpeta `browser-extension/`.
 3. En el popup pega la misma URL y anon key, elige tu perfil y proyecto, y activa **Sync Active**.
 4. Abre claude.ai, gemini.google.com, chatgpt.com o chat.deepseek.com y **recarga la pestaña**. Para otras webs (p. ej. Antigravity) usa *sitios personalizados* en el popup.
