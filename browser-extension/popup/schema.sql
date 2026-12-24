@@ -82,6 +82,22 @@ create table if not exists public.members (
   unique (workspace_id, slug)
 );
 
+-- Base vacía: la migración de abajo lee public.messages, así que debe existir
+-- antes (en una base v1 ya existe y esta línea no hace nada). Los índices,
+-- restricciones y la columna member_id se completan en la sección 4.
+create table if not exists public.messages (
+  id          uuid primary key default gen_random_uuid(),
+  project_id  uuid not null references public.projects(id) on delete cascade,
+  author      text not null,
+  ai_source   text not null,
+  role        text not null check (role in ('user', 'assistant')),
+  content     text not null,
+  is_pinned   boolean not null default false,
+  created_at  timestamptz not null default now(),
+  fingerprint text unique,
+  source_url  text
+);
+
 -- Migración: un miembro por cada autor que ya exista, más 'yo' y 'pablo'.
 insert into public.members (workspace_id, slug, display_name, color)
 select public.default_workspace_id(),

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI Sync Workspace",
   "short_name": "AI Sync",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Sincroniza en vivo tus chats de Claude, Gemini, ChatGPT, DeepSeek y más con tu propio Supabase.",
   "minimum_chrome_version": "116",
   "permissions": [
