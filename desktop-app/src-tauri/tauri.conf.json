@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "AI Sync Workspace",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "identifier": "com.aisync.workspace",
   "build": {
     "beforeDevCommand": "npm run dev",

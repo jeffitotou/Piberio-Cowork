@@ -1,6 +1,6 @@
 [package]
 name = "ai-sync-workspace"
-version = "1.0.1"
+version = "1.0.2"
 description = "AI Sync Workspace: chats de Claude y Gemini compartidos en tiempo real"
 authors = ["AI Sync Workspace"]
 edition = "2024"
